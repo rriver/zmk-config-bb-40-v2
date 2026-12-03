@@ -54,6 +54,33 @@
             bindings = <&to 0 &macro_param_1to1 &kp MACRO_PLACEHOLDER>;
             label = "TO_LAYER_0";
         };
+
+        bt_studio: bt_studio {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <100>;
+            tap-ms = <30>;
+            bindings = <&bt BT_SEL 0>,
+                    <&bt BT_DISC 3>;
+        };
+
+        bt_mba: bt_mba {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <100>;
+            tap-ms = <30>;
+            bindings = <&bt BT_SEL 1>,
+                    <&bt BT_DISC 3>;
+        };
+
+        bt_mbp: bt_mbp {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <100>;
+            tap-ms = <30>;
+            bindings = <&bt BT_SEL 2>,
+                    <&bt BT_DISC 3>;
+        };
     };
 
     behaviors {
@@ -132,8 +159,8 @@
 
         layer_4 {
             bindings = <
-&trans       &trans  &trans  &trans  &trans          &bt BT_SEL 0       &bt BT_SEL 1     &bt BT_SEL 2  &bt BT_SEL 3    &bt BT_SEL 4
-&trans       &trans  &trans  &trans  &trans          &trans             &trans           &trans        &trans          &trans
+&trans       &trans  &trans  &trans  &trans          &bt_studio         &bt_mba          &bt_mbp       &bt BT_SEL 3    &bt BT_SEL 4
+&trans       &trans  &trans  &trans  &trans          &trans             &trans           &trans        &bt BT_DISC 3   &trans
 &trans       &trans  &trans  &trans  &trans          &kp C_VOLUME_DOWN  &kp C_VOLUME_UP  &trans        &bt BT_CLR_ALL  &bt BT_CLR
 &bootloader  &trans  &trans  &trans  &trans  &trans                     &trans           &bootloader                                 &trans  &trans
             >;
